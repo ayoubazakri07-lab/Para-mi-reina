@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para mi reina</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #1f1b24 0%, #0d0c10 100%);
+      color: #f3eee6;
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .container {
+      max-width: 640px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .intro {
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .intro h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      color: #e6c98c;
+      margin-bottom: 12px;
+    }
+
+    .intro p {
+      color: #b8b0a3;
+      font-size: 0.95rem;
+      margin-bottom: 28px;
+      font-weight: 300;
+    }
+
+    button {
+      background: transparent;
+      color: #e6c98c;
+      border: 1px solid rgba(230, 201, 140, 0.5);
+      padding: 12px 32px;
+      font-size: 0.9rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background: #e6c98c;
+      color: #0d0c10;
+    }
+
+    .letter {
+      display: none;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(230, 201, 140, 0.18);
+      border-radius: 16px;
+      padding: 40px 32px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .letter.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .letter .salutation {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      color: #e6c98c;
+      margin-bottom: 20px;
+    }
+
+    .letter p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.28rem;
+      line-height: 1.75;
+      color: #ece6dc;
+      margin-bottom: 18px;
+    }
+
+    .letter strong {
+      color: #e6c98c;
+      font-weight: 600;
+    }
+
+    .letter .signature {
+      margin-top: 28px;
+      font-style: italic;
+      color: #e6c98c;
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="intro" id="intro">
+      <h1>Para mi reina</h1>
+      <p>Tengo algo pequeño para ti antes de empezar 2027.</p>
+      <button onclick="openLetter()">Abrir carta</button>
+    </div>
+
+    <div class="letter" id="letter">
+      <div class="salutation">Soundous,</div>
+      <p>Dicen que las ciudades son solo calles y edificios, pero Granada me acaba de demostrar lo contrario. Yo viví allí, estudié allí y pensé que ya la conocía entera… hasta que apareciste tú. Ahora da igual la Alhambra o sus vistas: para mí, Granada solo tiene un nombre y es el tuyo.</p>
+      <p>No celebro estas fiestas y tampoco creo en las frases hechas de fin de año, así que no te escribo por compromiso. Te escribo porque es verdad: dos veces fueron suficientes para romper la distancia desde Málaga, para unir dos caminos que nacieron en Tetuán y para que hasta un madridista como yo te ponga por delante del Madrid —y eso, <strong>mi reina</strong>, ya sabes que no se discute.</p>
+      <p>Que 2027 nos encuentre con menos kilómetros y más excusas para vernos.</p>
+      <p class="signature">Feliz año, de tu rey.</p>
+    </div>
+  </div>
+
+  <script>
+    function openLetter() {
+      const intro = document.getElementById('intro');
+      const letter = document.getElementById('letter');
+      intro.style.opacity = '0';
+      intro.style.transform = 'translateY(-10px)';
+      setTimeout(() => {
+        intro.style.display = 'none';
+        letter.style.display = 'block';
+        setTimeout(() => letter.classList.add('show'), 20);
+      }, 500);
+    }
+  </script>
+</body>
+</html>
